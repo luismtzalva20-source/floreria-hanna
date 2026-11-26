@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+  Florería Hanna — tokens del sistema de diseño (manual de marca v2).
+  Los nombres siguen el sistema de Claude Design: crema, verde, rosa, salvia, tinta.
+*/
+@theme {
+  --color-crema-50: #fffdf9;
+  --color-crema-100: #faf7f1;
+  --color-crema-200: #f2ece1;
+  --color-crema-300: #e5ddcd;
+  --color-borde-control: #857f70;
+  --color-salvia-100: #edf0e4;
+  --color-salvia-400: #a7b38a;
+  --color-verde-600: #4a6b4e;
+  --color-verde-800: #2e4d32;
+  --color-verde-900: #243d28;
+  --color-rosa-100: #f9e9ed;
+  --color-rosa-200: #f2cbd5;
+  --color-rosa-500: #d9778f;
+  --color-rosa-700: #a64d66;
+  --color-rosa-800: #8a3c52;
+  --color-tinta: #2a332b;
+  --color-tinta-suave: #5b655c;
+  --color-error: #a8322d;
+  --color-foto: #f6eadd;
+
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  --shadow-tarjeta: 0 1px 2px rgb(46 77 50 / 0.06), 0 4px 16px rgb(46 77 50 / 0.06);
+  --shadow-flotante: 0 6px 24px rgb(36 61 40 / 0.18);
+
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-movimiento: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --breakpoint-sm: 640px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --animate-brillo: brillo 1.6s ease-in-out infinite;
+  @keyframes brillo {
+    0% { background-position: 150% 0; }
+    100% { background-position: -50% 0; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-crema-100);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 88px;
+  }
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+    min-height: 100dvh;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--color-rosa-200); color: var(--color-verde-900); }
+  img { max-width: 100%; display: block; }
+  :focus-visible {
+    outline: 2px solid var(--color-rosa-700);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--color-verde-800);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) { .contenedor { padding-inline: 24px; } }
+  @media (min-width: 1024px) { .contenedor { padding-inline: 32px; } }
+
+  .seccion { padding-block: 64px; }
+  @media (min-width: 640px) { .seccion { padding-block: 80px; } }
+  @media (min-width: 1024px) { .seccion { padding-block: 112px; } }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-verde-600);
+  }
+
+  .titulo-display { font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem); line-height: 0.98; letter-spacing: -0.015em; }
+  .titulo-1 { font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.01em; }
+  .titulo-2 { font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem); line-height: 1.1; }
+  .titulo-3 { font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); line-height: 1.2; font-weight: 600; }
+  .acento { font-style: italic; color: var(--color-rosa-700); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 24px;
+    border: 1.5px solid transparent; border-radius: 999px;
+    font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.01em;
+    text-decoration: none; cursor: pointer; user-select: none; touch-action: manipulation;
+    transition: transform 150ms var(--ease-salida), background-color 150ms var(--ease-salida),
+      border-color 150ms var(--ease-salida), color 150ms var(--ease-salida);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primario { background: var(--color-verde-800); color: var(--color-crema-100); }
+  .btn-acento { background: var(--color-rosa-700); color: var(--color-crema-100); }
+  .btn-delineado { background: transparent; color: var(--color-verde-800); border-color: var(--color-borde-control); }
+  .btn-claro { background: var(--color-crema-100); color: var(--color-verde-800); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primario:hover { background: var(--color-verde-900); }
+    .btn-acento:hover { background: var(--color-rosa-800); }
+    .btn-delineado:hover { border-color: var(--color-verde-800); background: var(--color-crema-50); }
+    .btn-claro:hover { background: var(--color-crema-50); }
+  }
+
+  .insignia {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--color-rosa-100); color: var(--color-rosa-700);
+    font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .insignia::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-rosa-500); }
+  .insignia-salvia { background: var(--color-salvia-100); color: var(--color-verde-800); }
+  .insignia-salvia::before { background: var(--color-verde-600); }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    min-height: 40px; padding: 8px 16px; border-radius: 999px;
+    border: 1.5px solid var(--color-crema-300); background: var(--color-crema-50);
+    font-size: 14px; font-weight: 500; color: var(--color-verde-800);
+    transition: background-color 150ms var(--ease-salida), border-color 150ms var(--ease-salida), color 150ms var(--ease-salida);
+  }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"], .chip[aria-current="true"] {
+    background: var(--color-verde-800); border-color: var(--color-verde-800); color: var(--color-crema-100);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover { border-color: var(--color-borde-control); }
+  }
+
+  .campo { display: flex; flex-direction: column; gap: 6px; }
+  .campo label, .campo .etiqueta { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-verde-800); }
+  .campo input, .campo select, .campo textarea {
+    font: inherit; font-size: 16px; line-height: 24px; color: var(--color-tinta);
+    min-height: 48px; padding: 11px 14px; background: var(--color-crema-50);
+    border: 1.5px solid var(--color-borde-control); border-radius: var(--radius-sm);
+    width: 100%;
+  }
+  .campo textarea { resize: vertical; }
+  .campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible {
+    outline: 2px solid var(--color-rosa-700); outline-offset: 1px; border-color: var(--color-verde-800);
+  }
+  .campo small { font-size: 13px; line-height: 18px; color: var(--color-tinta-suave); }
+
+  .filete { width: 48px; height: 1.5px; background: var(--color-salvia-400); border: 0; }
+
+  /* Skeleton: barrido suave sobre crema. */
+  .esqueleto {
+    background: linear-gradient(100deg, var(--color-crema-200) 30%, var(--color-crema-50) 50%, var(--color-crema-200) 70%);
+    background-size: 220% 100%;
+    animation: var(--animate-brillo);
+    border-radius: var(--radius-sm);
+  }
+
+  .sr-solo {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .saltar-contenido {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    background: var(--color-verde-800); color: var(--color-crema-100);
+    padding: 12px 20px; border-radius: 999px; font-weight: 600;
+  }
+  .saltar-contenido:focus { top: 12px; }
+
+  .sin-barra { scrollbar-width: none; }
+  .sin-barra::-webkit-scrollbar { display: none; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .esqueleto { animation: none; }
+  .btn:active { transform: none; }
+}
