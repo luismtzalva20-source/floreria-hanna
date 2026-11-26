@@ -1,5 +1,7 @@
 # Florería Hanna · sitio web (Etapa 1)
 
+En línea: https://floreria-hanna.vercel.app (Vercel publica automáticamente cada cambio en `main`).
+
 Sitio de promoción y catálogo con pedidos por WhatsApp. React 19 + TypeScript + Vite + Tailwind CSS 4, animaciones con GSAP, desplazamiento suave con Lenis y componentes de React Bits. Backend previsto: Supabase.
 
 ## Comandos
