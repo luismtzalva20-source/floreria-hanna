@@ -4,7 +4,7 @@
  */
 export const sitio = {
   nombre: 'Florería Hanna',
-  url: 'https://floreriahanna.mx', // PENDIENTE: dominio definitivo
+  url: 'https://floreria-hanna.vercel.app', // PENDIENTE: cambiar al dominio propio cuando exista
   descripcion:
     'Arreglos florales hechos a mano el mismo día, con entrega en Naucalpan, Tecamachalco, Lomas de Chapultepec, Polanco y alrededores.',
   telefono: '5518154496',
